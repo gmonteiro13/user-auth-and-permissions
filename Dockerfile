@@ -2,6 +2,7 @@ FROM python:3.11-slim
 
 # impede o Python de gerar arquivos .pyc
 ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
 
 WORKDIR /app
 
