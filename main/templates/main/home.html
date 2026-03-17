@@ -14,10 +14,18 @@
                     <p>{{ post.content }}</p>
                 </div>
                 <div>
-                    {% if post.author == request.user %}
+                    {% if post.author == request.user or perms.main.delete_post %}
                         <form method="POST" action="{% url 'home' %}">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-danger" name="post_id" value="{{ post.id }}">Delete</button>
+                        </form>
+                    {% endif %}
+                    {% if request.user.is_staff %}
+                        <form method="POST" action="{% url 'home' %}" class="mt-2">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-warning btn-sm" name="user_id" value="{{ post.author.id }}">
+                                Ban User
+                            </button>
                         </form>
                     {% endif %}
                 </div>
