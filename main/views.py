@@ -2,8 +2,13 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.models import User, Group
 from django.contrib.auth.decorators import login_required, permission_required
-from .forms import PostForm, RegisterForm
 from .models import Post
+from .permissions import IsModerator
+from .forms import PostForm, RegisterForm
+from .serializers import PostSerializer
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
 
 from django.contrib import messages
 
@@ -67,3 +72,13 @@ def create_post(request):
     else:
         form = PostForm()
     return render(request, 'main/create_post.html', {'form': form})
+
+# views da API
+class PostListAPIView(APIView):
+    # Exige estar logado E ser do grupo MOD
+    permission_classes = [IsAuthenticated, IsModerator]
+
+    def get(self, request):
+        posts = Post.objects.all().order_by('-created_at')
+        serializer = PostSerializer(posts, many=True)
+        return Response(serializer.data)
