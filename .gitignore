@@ -7,7 +7,11 @@ db.sqlite3
 media
 
 # Backup files # 
-*.bak 
+*.bak
+
+# Postman collections e configurações locais
+postman/
+.postman/
 
 # If you are using PyCharm # 
 # User-specific stuff
